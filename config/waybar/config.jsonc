@@ -1,0 +1,54 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 38,
+    "margin-left": 10,
+    "margin-right": 10,
+    "margin-top": 5,
+
+    "modules-left": ["custom/launcher", "custom/terminal", "hyprland/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": ["pulseaudio", "network", "battery", "custom/power"],
+
+    "custom/launcher": {
+        "format": "󰣇",
+        "on-click": "pkill wofi || wofi --show drun"
+    },
+
+    "custom/terminal": {
+        "format": "",
+        "on-click": "kitty"
+    },
+
+    "network": {
+        "format-wifi": "  {essid}",
+        "format-ethernet": "󰈀  Wired",
+        "format-disconnected": "󰖪  Offline",
+        "tooltip-format": "Signal: {signalStrength}% | Gateway: {gwaddr}",
+        "on-click": "kitty -e nmtui"
+    },
+
+    "battery": {
+        "interval": 10,
+        "states": { "warning": 30, "critical": 15 },
+        "format": "{icon} {capacity}%",
+        "format-icons": ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟",
+        "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] },
+        "on-click": "pavucontrol"
+    },
+
+    "clock": {
+        "format": "󰥔 {:%H:%M}",
+        "format-alt": "󰃭 {:%d/%m/%Y}"
+    },
+
+    "custom/power": {
+        "format": "⏻",
+        "on-click": "wlogout -b 2"
+    }
+}

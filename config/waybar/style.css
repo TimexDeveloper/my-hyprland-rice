@@ -1,0 +1,94 @@
+* {
+    border: none;
+    border-radius: 0;
+    font-family: "JetBrainsMono Nerd Font", "Roboto", "Helvetica", "Arial", sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+window#waybar {
+    background: rgba(15, 15, 23, 0.8); /* Глубокий темный с прозрачностью */
+    border-bottom: 2px solid rgba(137, 180, 250, 0.2);
+    color: #cdd6f4;
+    transition-property: background-color;
+    transition-duration: .5s;
+}
+
+/* Общий контейнер для модулей (Островки) */
+#custom-launcher, #custom-terminal, #workspaces, #clock, #pulseaudio, #network, #battery, #custom-power {
+    padding: 0 15px;
+    margin: 4px 6px;
+    background: rgba(49, 50, 68, 0.3);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s cubic-bezier(.55,-0.04,.3,1.44);
+}
+
+/* Исправляем баг выделения воркспейсов */
+#workspaces button {
+    padding: 0 5px;
+    margin: 3px;
+    color: #6c7086;
+    background: transparent;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+#workspaces button.active {
+    color: #89b4fa;
+    background: rgba(137, 180, 250, 0.2);
+    box-shadow: inset 0 0 5px rgba(137, 180, 250, 0.4);
+    min-width: 40px;
+}
+
+#workspaces button:hover {
+    background: rgba(245, 194, 231, 0.2);
+    color: #f5c2e7;
+    box-shadow: none;
+}
+
+/* Кнопка Терминала - Неоновый Зеленый */
+#custom-terminal {
+    color: #a6e3a1;
+}
+#custom-terminal:hover {
+    background: #a6e3a1;
+    color: #11111b;
+    box-shadow: 0 0 15px rgba(166, 227, 161, 0.5);
+}
+
+/* Кнопка Лаунчера - Неоновый Голубой */
+#custom-launcher {
+    color: #89b4fa;
+}
+#custom-launcher:hover {
+    background: #89b4fa;
+    color: #11111b;
+    box-shadow: 0 0 15px rgba(137, 180, 250, 0.5);
+}
+
+/* Стили для WiFi и Батареи */
+#network { color: #94e2d5; }
+#battery { color: #f9e2af; }
+#battery.charging { color: #a6e3a1; }
+#battery.critical { color: #f38ba8; animation: blink 1s steps(5, start) infinite; }
+
+/* Часы (Акцент) */
+#clock {
+    color: #cba6f7;
+    background: rgba(203, 166, 247, 0.1);
+}
+
+/* Кнопка Питания */
+#custom-power {
+    color: #f38ba8;
+}
+#custom-power:hover {
+    background: #f38ba8;
+    color: #11111b;
+    box-shadow: 0 0 15px rgba(243, 139, 168, 0.5);
+}
+
+@keyframes blink {
+    to { background-color: rgba(243, 139, 168, 0.5); color: #11111b; }
+}
